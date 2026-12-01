@@ -1,0 +1,74 @@
+# Leave policy for the Leave Assistant.
+# SAMPLE VALUES: replace them with your company's real policy and holiday calendar.
+# Edit this file only. No code change is needed, but restart the server afterwards.
+
+organization: "Your Company (sample)"
+timezone: "Asia/Kolkata"
+
+leave_year_start: { month: 1, day: 1 }   # use month: 4, day: 1 for an April to March leave year
+weekend: [5, 6]                          # 0 = Monday ... 5 = Saturday, 6 = Sunday
+backdate_days: 0                         # how many days late a leave may still be applied
+notice_days: 0                           # minimum days of notice (can be set per leave type too)
+
+holidays:                                # public holidays: never counted as leave days
+  2026-01-01: New Year's Day
+  2026-01-26: Republic Day
+  2026-08-15: Independence Day
+  2026-10-02: Gandhi Jayanti
+  2026-12-25: Christmas Day
+  2027-01-01: New Year's Day
+  2027-01-26: Republic Day
+
+restricted_holidays:                     # optional holidays that can be taken as RH leave
+  2026-12-24: Christmas Eve (sample)
+
+leave_types:
+  privilege:
+    name: Privilege Leave
+    code: PL
+    # 1 day earned for every 20 working days worked, at most 12 days in a leave year.
+    # You can only use what you have already earned. Needs the person's joining date.
+    accrual: { per_working_days: 20, annual_cap: 12 }
+    aliases: [privilege, earned leave]
+
+  wellness:
+    name: Wellness Leave
+    code: WL
+    annual_quota: 12
+    # "cl/wl" is how the Unity approval email names it. Check whether CL is really a separate type.
+    aliases: ["casual leave/wellness leaves (cl/wl)", "cl/wl", casual, cl]
+
+  medical_emergency:
+    name: Medical Emergency Leave
+    code: MEL
+    count: calendar                      # counts every day, not only working days
+    max_per_request: { days: 30 }
+    note: "Only for a serious ailment. Supporting documents may be needed."
+
+  maternity:
+    name: Maternity Leave
+    code: ML
+    count: calendar
+    max_per_request: { days: 182 }       # 26 weeks
+    note: "26 weeks, as per the Government's amendment."
+
+  special:
+    name: Special Leave
+    code: SPL
+    max_per_request: { days: 3 }
+    note: "For self-marriage and paternity."
+
+  bereavement:
+    name: Bereavement Leave
+    code: BL
+    max_per_request: { days: 3 }
+
+  leave_without_pay:
+    name: Leave without pay
+    code: LOP
+    needs_manager_approval: true
+
+  restricted_holiday:
+    name: Restricted Holiday
+    code: RH
+    restricted_holiday: true             # only the dates listed under restricted_holidays

@@ -7,7 +7,7 @@ PILOT ONLY: the "Signed in as" box is not real sign-in, because anyone can type 
 """
 import gradio as gr
 
-from . import ui_actions as ui
+from . import ui_action as ui
 from .agent import clean_history
 from .bootstrap import clean_user_id, default_user, make_service
 from .hub import AgentHub

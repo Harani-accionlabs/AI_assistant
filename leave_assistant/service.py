@@ -14,14 +14,44 @@ class LeaveService:
         self.policy, self.store, self.today_fn = policy, store, today_fn
 
     # ---- helpers
-    def _parse_range(self, start_text, end_text):
+    def _end_for_days(self, type_text, start, days):
+        """The last day of a leave of `days` leave-days starting at `start` (weekends and holidays skipped
+        for working-day leave types). Code does this, because a language model cannot be trusted to."""
+        if days < 1 or days > 400:
+            raise DateError("The number of days must be between 1 and 400.")
+        key = P.resolve_type(type_text, self.policy)
+        if key is None:
+            return start                       # an unknown leave type is reported by the rules check
+        cfg = self.policy["leave_types"][key]
+        every_day = cfg.get("count") == "calendar" or cfg.get("restricted_holiday")
+        counted, d = 0, start
+        for _ in range(days * 10 + 400):
+            if every_day or P.is_working_day(d, self.policy):
+                counted += 1
+                if counted == days:
+                    return d
+            d += datetime.timedelta(days=1)
+        raise DateError("Could not find that many leave days. Check the weekend and holiday settings.")
+
+    def _parse_range(self, type_text, start_text, end_text, days):
         today = self.today_fn()
         start = parse_date(start_text, today)
-        end = parse_date(end_text, today) if str(end_text).strip() else start
-        return start, end
+        try:
+            value = float(days or 0)
+            whole = value == int(value)
+        except (TypeError, ValueError):
+            raise DateError("The number of days must be a whole number.")
+        if not whole:
+            raise DateError("Part days are not supported yet. Please use whole days.")
+        days, has_end = int(value), bool(str(end_text).strip())
+        if days and has_end:
+            raise DateError("Give either an end date or a number of days, not both.")
+        if days:
+            return start, self._end_for_days(type_text, start, days)
+        return start, (parse_date(end_text, today) if has_end else start)
 
-    def _check(self, user_id, type_text, start_text, end_text):
-        start, end = self._parse_range(start_text, end_text)
+    def _check(self, user_id, type_text, start_text, end_text, days=0):
+        start, end = self._parse_range(type_text, start_text, end_text, days)
         return P.validate(self.policy, self.store.get_join_date(user_id), self.store.list_leaves(user_id),
                           type_text, start, end, self.today_fn())
 
@@ -53,10 +83,10 @@ class LeaveService:
         return P.balance_summary(self.policy, self.store.get_join_date(user_id),
                                  self.store.list_leaves(user_id), self.today_fn())
 
-    def preview(self, user_id, type_text, start_text, end_text=""):
-        """Check a request. Saves nothing."""
+    def preview(self, user_id, type_text, start_text, end_text="", days=0):
+        """Check a request. Saves nothing. Give an end date OR a number of days."""
         try:
-            result = self._check(user_id, type_text, start_text, end_text)
+            result = self._check(user_id, type_text, start_text, end_text, days)
         except DateError as e:
             return {"allowed": False, "reasons": [str(e)], "warnings": []}
         return result.to_dict()
@@ -67,10 +97,10 @@ class LeaveService:
                  "end_date": r["end_date"], "status": r["status"], "reason": r["reason"] or ""} for r in rows]
 
     # ---- writes (not for the model)
-    def record_applied(self, user_id, type_text, start_text, end_text="", reason=""):
+    def record_applied(self, user_id, type_text, start_text, end_text="", reason="", days=0):
         """Save a leave the person has applied for in the company system. Checks the rules again."""
         try:
-            result = self._check(user_id, type_text, start_text, end_text)
+            result = self._check(user_id, type_text, start_text, end_text, days)
         except DateError as e:
             return {"saved": False, "reasons": [str(e)]}
         if not result.allowed:

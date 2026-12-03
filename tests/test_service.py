@@ -128,6 +128,50 @@ class ServiceTests(unittest.TestCase):
             with self.assertRaises(sqlite3.ProgrammingError):     # only a closed connection refuses queries
                 con.execute("SELECT 1")
 
+    # ---- "five days starting next Monday": the code finds the end date, not the model
+    def test_number_of_days_finds_the_last_day_skipping_weekends(self):
+        out = self.svc.preview("alice", "wellness", "2026-11-27", "", 3)           # Fri, then Mon, Tue
+        self.assertTrue(out["allowed"], out)
+        self.assertEqual((out["start_date"], out["end_date"], out["working_days"]), ("2026-11-27", "2026-12-01", 3))
+
+    def test_number_of_days_skips_public_holidays(self):
+        out = self.svc.preview("alice", "wellness", "2026-12-24", "", 2)           # Thu, (Fri holiday), Mon
+        self.assertEqual((out["end_date"], out["working_days"]), ("2026-12-28", 2))
+
+    def test_the_example_from_the_real_test_run_is_now_refused(self):
+        out = self.svc.preview("alice", "special", "next monday", "", 5)           # cap is 3 days
+        self.assertFalse(out["allowed"])
+        self.assertEqual((out["start_date"], out["end_date"]), ("2026-11-23", "2026-11-27"))
+        self.assertTrue(any("at most 3" in r for r in out["reasons"]))
+
+    def test_calendar_day_leave_counts_every_day(self):
+        out = self.svc.preview("alice", "medical_emergency", "2026-12-01", "", 10)
+        self.assertEqual((out["end_date"], out["working_days"]), ("2026-12-10", 10))
+
+    def test_days_as_text_and_zero_are_handled(self):
+        self.assertEqual(self.svc.preview("alice", "wellness", "2026-11-27", "", "3")["end_date"], "2026-12-01")
+        self.assertEqual(self.svc.preview("alice", "wellness", "2026-11-27", "", 0)["end_date"], "2026-11-27")
+
+    def test_bad_day_counts_are_explained(self):
+        for days, words in ((-2, "between 1 and 400"), (999, "between 1 and 400"),
+                            (2.5, "whole days"), ("many", "whole number")):
+            out = self.svc.preview("alice", "wellness", "2026-11-27", "", days)
+            self.assertFalse(out["allowed"], days)
+            self.assertIn(words, out["reasons"][0], days)
+
+    def test_end_date_and_days_together_are_refused(self):
+        out = self.svc.preview("alice", "wellness", "2026-11-27", "2026-11-30", 3)
+        self.assertIn("either an end date or a number of days", out["reasons"][0])
+
+    def test_unknown_type_with_days_is_reported_not_a_crash(self):
+        out = self.svc.preview("alice", "vacation", "2026-11-27", "", 3)
+        self.assertIn("Unknown leave type", out["reasons"][0])
+
+    def test_saving_with_days_stores_the_computed_dates(self):
+        saved = self.svc.record_applied("alice", "wellness", "2026-11-27", "", "trip", 3)
+        self.assertEqual((saved["start_date"], saved["end_date"]), ("2026-11-27", "2026-12-01"))
+        self.assertEqual(self.svc.list_leaves("alice")[0]["end_date"], "2026-12-01")
+
     def test_policy_summary_lists_all_types(self):
         out = self.svc.policy_summary()
         self.assertEqual({t["code"] for t in out["leave_types"]}, {"PL", "WL", "MEL", "ML", "SPL", "BL", "LOP", "RH"})

@@ -20,7 +20,8 @@ leave balance and the user's leaves, and you check leave requests before the use
 Rules:
 1. Before you state any policy, balance, date or leave, call a tool. Never answer these from memory.
 2. For a leave request, call preview_leave. Pass the user's date words EXACTLY as written (for example \
-"next Friday"). Never convert or calculate dates yourself: the tool returns the real dates.
+"next Friday"). If the user gives a number of days (for example "five days starting next Monday"), \
+pass it as days and leave end_date empty. Never convert or calculate dates yourself: the tool returns the real dates.
 3. Show the tool's result: exact dates, working days counted, balance after, and any reasons or warnings. \
 If it is allowed, tell the user to apply in the company system, then save it in the Leave panel.
 4. You can only READ. You cannot save, approve, reject or cancel a leave. Never say you did. To save or \
@@ -37,7 +38,13 @@ SMALL_TALK = re.compile(r"^\s*(hi|hello|hey|thanks|thank you|ok|okay|bye|good (m
 LEAVE_WORDS = re.compile(r"\b(leave|leaves|balance|holiday|holidays|policy|quota|apply|off|vacation|casual|wellness|"
                          r"privilege|maternity|paternity|bereavement|medical|special|restricted|lop|earned|"
                          r"entitle\w*|how many|days?)\b", re.I)
-FOOTER = re.compile(r"\n*(?:🔧|⚠️|✅ Server check|❌ Server check).*", re.S)
+FOOTER = re.compile(r"\n*(?:🔧|⚠️|ℹ️ I can only|✅ Server check|❌ Server check).*", re.S)
+PURE_WRITE = re.compile(r"^\s*(?:(?:please|kindly)\s+)?(?:(?:can|could|would) you\s+)?(?:go ahead and\s+)?"
+                        r"(save|submit|record|approve|reject|cancel|delete)\b", re.I)
+WRITE_VERBS = re.compile(r"\b(save|submit|record|approve|reject|cancel|delete|book|apply)\b", re.I)
+WRITE_REFUSAL = ("I can only read and check leave, so I can't save, approve or cancel one. Please use the "
+                 "**Leave** tab: check the request, then press **Save** after you apply in the company system.")
+WRITE_REMINDER = "ℹ️ I can only check and explain. To save, approve or cancel a leave, use the Leave tab."
 
 
 @dataclass
@@ -108,6 +115,8 @@ def server_check_line(result_text):
 
 async def run_agent(llm, call_tool, tools, history, message, org="the company"):
     """llm.chat(messages, tools) -> Reply.  call_tool(name, args) -> text."""
+    if PURE_WRITE.match(message):                     # "save that leave": answered at once, no model needed
+        return AgentResult(WRITE_REFUSAL, [])
     messages = ([{"role": "system", "content": SYSTEM_PROMPT.format(org=org)}]
                 + clean_history(history) + [{"role": "user", "content": message}])
     schemas = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
@@ -151,6 +160,8 @@ async def run_agent(llm, call_tool, tools, history, message, org="the company"):
             parts.append(line)
     if not used and needs_tool(message):
         parts.append("⚠️ No tool was used, so this answer is not checked against the policy.")
+    if WRITE_VERBS.search(message):
+        parts.append(WRITE_REMINDER)
     if used:
         parts.append("🔧 Tools used: " + ", ".join(used))
     return AgentResult("\n\n".join(parts), used)

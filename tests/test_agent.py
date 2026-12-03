@@ -3,8 +3,8 @@ import json
 import types
 import unittest
 
-from leave_assistant.agent import (MAX_STEPS, NUDGE, READ_ONLY_TOOLS, SYSTEM_PROMPT, Reply, ToolCall,
-                                   clean_args, clean_history, needs_tool, run_agent, tools_for_llm)
+from leave_assistant.agent import (MAX_STEPS, NUDGE, READ_ONLY_TOOLS, SYSTEM_PROMPT, WRITE_REFUSAL, WRITE_REMINDER,
+                                   Reply, ToolCall, clean_args, clean_history, needs_tool, run_agent, tools_for_llm)
 
 
 def tool(name, props=None):
@@ -14,7 +14,7 @@ def tool(name, props=None):
 
 # what the server offers: the read tools AND some write tools that must never reach the model
 SERVER_TOOLS = [tool("get_today"), tool("get_my_balance"),
-                tool("preview_leave", {"leave_type": {}, "start_date": {}, "end_date": {}}),
+                tool("preview_leave", {"leave_type": {}, "start_date": {}, "end_date": {}, "days": {}}),
                 tool("apply_leave"), tool("approve_leave"), tool("cancel_leave")]
 TOOLS = tools_for_llm(SERVER_TOOLS)
 
@@ -148,6 +148,41 @@ class LoopTests(unittest.TestCase):
         llm = ScriptedLLM([Reply("", [ToolCall("get_today", {})]), Reply("ok")])
         run(llm, Runner("x" * 20000), "What is the leave policy?")
         self.assertLessEqual(len(llm.calls[1][0][-1]["content"]), 3000)
+
+
+class WriteRequestTests(unittest.TestCase):
+    def test_plain_save_requests_are_answered_at_once_without_the_model(self):
+        for msg in ("Please save that leave for me.", "save it", "Can you cancel my leave?", "Approve leave 1234",
+                    "kindly submit this", "Go ahead and record it"):
+            llm = ScriptedLLM([])                                    # any model call would raise
+            out = run(llm, Runner(), msg)
+            self.assertEqual(out.text, WRITE_REFUSAL, msg)
+            self.assertEqual((llm.calls, out.used), ([], []), msg)
+
+    def test_questions_about_applying_still_go_through_the_model_with_a_reminder(self):
+        llm = ScriptedLLM([Reply("", [ToolCall("preview_leave", {"leave_type": "wl", "start_date": "friday"})]),
+                           Reply("It looks fine.")])
+        out = run(llm, Runner(ALLOWED), "Can I apply for wellness leave on friday?")
+        self.assertIn(WRITE_REMINDER, out.text)
+        self.assertIn("✅ Server check", out.text)
+
+    def test_no_reminder_when_the_user_is_not_talking_about_saving(self):
+        llm = ScriptedLLM([Reply("", [ToolCall("get_my_balance", {})]), Reply("12 left.")])
+        self.assertNotIn(WRITE_REMINDER, run(llm, Runner("[]"), "How many leaves do I have?").text)
+
+    def test_the_reminder_is_not_fed_back_to_the_model_as_history(self):
+        h = [{"role": "assistant", "content": "Looks fine.\n\nℹ️ I can only check and explain. To save, use the Leave tab."}]
+        self.assertEqual(clean_history(h), [{"role": "assistant", "content": "Looks fine."}])
+
+    def test_the_prompt_tells_the_model_to_pass_a_number_of_days(self):
+        self.assertIn("pass it as days and leave end_date empty", SYSTEM_PROMPT)
+
+    def test_days_argument_reaches_the_tool_and_a_made_up_one_does_not(self):
+        llm = ScriptedLLM([Reply("", [ToolCall("preview_leave", {"leave_type": "special", "start_date": "next Monday",
+                                                                  "days": 5, "user_id": "bob"})]), Reply("Not allowed.")])
+        runner = Runner(REFUSED)
+        run(llm, runner, "Can I take 5 days of special leave starting next Monday?")
+        self.assertEqual(runner.calls, [("preview_leave", {"leave_type": "special", "start_date": "next Monday", "days": 5})])
 
 
 class HistoryTests(unittest.TestCase):

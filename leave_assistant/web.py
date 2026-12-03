@@ -5,9 +5,13 @@
 PILOT ONLY: the "Signed in as" box is not real sign-in, because anyone can type any name. Keep this on
 127.0.0.1 (the default) until company sign-in is added.
 """
+if not __package__:
+    raise SystemExit("This file is part of a package and cannot be run directly. "
+                     "From the project folder run:  python -m leave_assistant.web")
+
 import gradio as gr
 
-
+from . import ui_actions as ui
 from .agent import clean_history
 from .bootstrap import clean_user_id, default_user, make_service
 from .hub import AgentHub

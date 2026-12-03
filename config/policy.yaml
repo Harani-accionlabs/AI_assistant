@@ -2,7 +2,7 @@
 # SAMPLE VALUES: replace them with your company's real policy and holiday calendar.
 # Edit this file only. No code change is needed, but restart the server afterwards.
 
-organization: "Your Company (sample)"
+organization: "Accion Labs"
 timezone: "Asia/Kolkata"
 
 leave_year_start: { month: 1, day: 1 }   # use month: 4, day: 1 for an April to March leave year

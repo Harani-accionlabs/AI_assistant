@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "teams-assistant": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["C:\\full\\path\\to\\teams-assistant-mcp\\server.py"],
+      "env": {
+        "MY_NAME": "Harani",
+        "TEAMS_EXPORT_DIR": "C:\\Users\\HaraniP\\OneDrive - Accionlabs\\TeamsExports"
+      }
+    }
+  }
+}

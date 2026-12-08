@@ -1,7 +1,7 @@
-"""Reads Teams chat exports (written by a Power Automate flow, or pasted by hand) for the MCP server.
+"""Reads Teams chat exports (written by a Power Automate flow, or pasted by hand).
 
-Pure Python, no network. Export files are UNTRUSTED text: they are size-checked and parsed defensively,
-and a bad file only produces a problem message, it never crashes the server.
+Pure Python, no network. Export files are UNTRUSTED text: they are size-checked and parsed
+defensively, and a bad file only produces a problem message, it never crashes the server.
 """
 import datetime
 import difflib
@@ -174,25 +174,26 @@ def is_unread(chat, msg):
     return chat["last_read"] is None or msg["time"] > chat["last_read"]
 
 
-# ----------------------------------------------------------------------------- the folder of exports
+# ----------------------------------------------------------------------------- the folder(s) of exports
 class TeamsStore:
-    def __init__(self, directory):
-        self.dir = pathlib.Path(directory) if directory else None
+    def __init__(self, *directories):
+        self.dirs = [pathlib.Path(d) for d in directories if d]
 
     def load(self):
         """Returns ({key: chat}, [problems]). The newest export of each chat wins."""
         chats, problems = {}, []
-        if not self.dir or not self.dir.is_dir():
-            return chats, problems
-        for f in sorted(self.dir.glob("*.json")):
-            try:
-                chat = load_export(f)
-            except (TeamsError, OSError) as e:
-                problems.append(f"{f.name}: {e}")
+        for d in self.dirs:
+            if not d.is_dir():
                 continue
-            old = chats.get(chat["key"])
-            if old is None or chat["exported_at"] >= old["exported_at"]:
-                chats[chat["key"]] = chat
+            for f in sorted(d.glob("*.json")):
+                try:
+                    chat = load_export(f)
+                except (TeamsError, OSError) as e:
+                    problems.append(f"{f.name}: {e}")
+                    continue
+                old = chats.get(chat["key"])
+                if old is None or chat["exported_at"] >= old["exported_at"]:
+                    chats[chat["key"]] = chat
         return chats, problems
 
     def find(self, query):
@@ -214,14 +215,19 @@ class TeamsStore:
         return (close[0], []) if len(close) == 1 else (None, close)
 
 
+def last_activity(chat):
+    times = [m["time"] for m in chat["messages"] if m["time"]]
+    return max(times) if times else None
+
+
 def tool_list_chats(store):
     chats, problems = store.load()
     rows = []
-    for c in sorted(chats.values(), key=lambda c: c["messages"][-1]["time"] or c["exported_at"] if c["messages"] else c["exported_at"], reverse=True):
-        times = [m["time"] for m in c["messages"] if m["time"]]
+    for c in sorted(chats.values(), key=lambda c: last_activity(c) or c["exported_at"], reverse=True):
+        last = last_activity(c)
         rows.append({"key": c["key"], "name": c["name"], "type": c["type"], "messages": len(c["messages"]),
                      "unread": sum(is_unread(c, m) for m in c["messages"]), "unread_known": c["read_known"],
-                     "last_message": max(times).isoformat() if times else None,
+                     "last_message": last.isoformat() if last else None,
                      "exported_at": c["exported_at"].isoformat()})
     return {"chats": rows, "problems": problems}
 
@@ -256,15 +262,27 @@ _COLON = re.compile(r"^(?P<name>[^\W\d_][\w .'\-]{0,40}?):\s+(?P<text>\S.*)$")
 _DATE_LINE = re.compile(r"^(today|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$", re.I)
 
 
+def _header_name(line):
+    """'Raktim Dey 9:15 AM' -> 'Raktim Dey'. Returns None for ordinary text such as
+    'See you at 3:30 PM': a sender is 1-4 words that all start with a capital letter."""
+    m = _HEADER.match(line)
+    if not m:
+        return None
+    words = m["name"].split()
+    if 1 <= len(words) <= 4 and all(w[:1].isupper() for w in words):
+        return m["name"].strip()
+    return None
+
+
 def parse_pasted(text):
     """Understands Teams copy-paste ('Raktim Dey 9:15 AM' then the message) and 'Name: message' lines."""
     lines = [ln.strip() for ln in str(text).splitlines() if ln.strip() and not _DATE_LINE.match(ln.strip())]
-    headers = [bool(_HEADER.match(ln)) for ln in lines]
+    names = [_header_name(ln) for ln in lines]
     out = []
-    if any(headers):
-        for ln, is_header in zip(lines, headers):
-            if is_header:
-                out.append({"from": _HEADER.match(ln)["name"].strip(), "text": ""})
+    if any(names):
+        for ln, name in zip(lines, names):
+            if name:
+                out.append({"from": name, "text": ""})
             elif out:
                 out[-1]["text"] += ("\n" if out[-1]["text"] else "") + ln
         return [m for m in out if m["text"]]

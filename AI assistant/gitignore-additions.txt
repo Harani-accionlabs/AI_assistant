@@ -1,8 +1,20 @@
-# add to .gitignore
+# Python
 .venv/
+venv/
 __pycache__/
+*.pyc
+
+# Personal data and settings: never commit these
 .env
-data/*.db
-outbox/
-state/
-pasted/
+*.db
+*.sqlite3
+data/*
+!data/.gitkeep
+calendar_exports/
+leave_records.json
+
+# Exports (a Power Automate package contains account and tenant details)
+*.zip
+
+# Editor
+.vscode/

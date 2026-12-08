@@ -2,3 +2,4 @@ mcp<2
 requests
 gradio
 ollama
+yaml

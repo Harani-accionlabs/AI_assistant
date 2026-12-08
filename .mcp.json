@@ -1,0 +1,19 @@
+{
+	"mcpServers": {
+		"teams-assistant": {
+			"type": "stdio",
+			"command": "python",
+			"args": [
+				"C:\\Projects\\AI_assistant/leave_assistant/teams_server.py"
+			],
+			"tools": [
+				"*"
+			],
+			"env": {
+				"MY_NAME": "Harani",
+				"TEAMS_EXPORT_DIR": "C:\\Users\\HaraniP\\OneDrive - Accionlabs\\TeamsExports",
+				"OUTBOX_DIR": "C:\\Users\\HaraniP\\OneDrive - Accionlabs\\MCPCommands"
+			}
+		}
+	}
+}

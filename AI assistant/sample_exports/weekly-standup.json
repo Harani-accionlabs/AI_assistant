@@ -1,0 +1,897 @@
+{
+ "exported_at": "2026-12-07T08:00:00Z",
+ "chat": {
+  "id": "19:standup000000000000000000000004@thread.v2",
+  "topic": "Weekly Standup Archive",
+  "chatType": "group",
+  "viewpoint": {
+   "lastMessageReadDateTime": "2026-12-04T09:05:00.000Z"
+  }
+ },
+ "messages": {
+  "value": [
+   {
+    "id": "1700000000400",
+    "messageType": "message",
+    "createdDateTime": "2026-11-16T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: refactored the calendar parser. Today: performance profiling. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000401",
+    "messageType": "message",
+    "createdDateTime": "2026-11-16T09:07:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: finished the login flow tests. Today: performance profiling. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000402",
+    "messageType": "message",
+    "createdDateTime": "2026-11-16T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: refactored the calendar parser. Today: the demo script. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000403",
+    "messageType": "message",
+    "createdDateTime": "2026-11-16T09:12:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: updated the API docs. Today: the Teams export flow. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000404",
+    "messageType": "message",
+    "createdDateTime": "2026-11-16T09:20:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Decision: we ship on Friday.</p>"
+    }
+   },
+   {
+    "id": "1700000000405",
+    "messageType": "message",
+    "createdDateTime": "2026-11-17T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: finished the login flow tests. Today: the chunked summary prompts. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000406",
+    "messageType": "message",
+    "createdDateTime": "2026-11-17T09:04:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: reviewed three pull requests. Today: the demo script. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000407",
+    "messageType": "message",
+    "createdDateTime": "2026-11-17T09:07:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: reviewed three pull requests. Today: performance profiling. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000408",
+    "messageType": "message",
+    "createdDateTime": "2026-11-17T09:10:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: updated the API docs. Today: the release checklist. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000409",
+    "messageType": "message",
+    "createdDateTime": "2026-11-18T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the demo script. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000410",
+    "messageType": "message",
+    "createdDateTime": "2026-11-18T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the release checklist. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000411",
+    "messageType": "message",
+    "createdDateTime": "2026-11-18T09:13:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: updated the API docs. Today: the Teams export flow. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000412",
+    "messageType": "message",
+    "createdDateTime": "2026-11-18T09:19:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the release checklist. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000413",
+    "messageType": "message",
+    "createdDateTime": "2026-11-19T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the release checklist. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000414",
+    "messageType": "message",
+    "createdDateTime": "2026-11-19T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: wrote the unit tests for the export step. Today: the Teams export flow. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000415",
+    "messageType": "message",
+    "createdDateTime": "2026-11-19T09:16:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the retry logic. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000416",
+    "messageType": "message",
+    "createdDateTime": "2026-11-19T09:25:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the Teams export flow. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000417",
+    "messageType": "message",
+    "createdDateTime": "2026-11-20T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the release checklist. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000418",
+    "messageType": "message",
+    "createdDateTime": "2026-11-20T09:07:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: finished the login flow tests. Today: the demo script. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000419",
+    "messageType": "message",
+    "createdDateTime": "2026-11-20T09:11:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: refactored the calendar parser. Today: the demo script. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000420",
+    "messageType": "message",
+    "createdDateTime": "2026-11-20T09:16:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: reviewed three pull requests. Today: the chunked summary prompts. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000421",
+    "messageType": "message",
+    "createdDateTime": "2026-11-20T09:24:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Decision: we ship on Friday.</p>"
+    }
+   },
+   {
+    "id": "1700000000422",
+    "messageType": "message",
+    "createdDateTime": "2026-11-23T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the demo script. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000423",
+    "messageType": "message",
+    "createdDateTime": "2026-11-23T09:06:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: wrote the unit tests for the export step. Today: the release checklist. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000424",
+    "messageType": "message",
+    "createdDateTime": "2026-11-23T09:11:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the Teams export flow. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000425",
+    "messageType": "message",
+    "createdDateTime": "2026-11-23T09:15:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: updated the API docs. Today: the retry logic. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000426",
+    "messageType": "message",
+    "createdDateTime": "2026-11-24T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: finished the login flow tests. Today: the chunked summary prompts. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000427",
+    "messageType": "message",
+    "createdDateTime": "2026-11-24T09:07:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the chunked summary prompts. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000428",
+    "messageType": "message",
+    "createdDateTime": "2026-11-24T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the retry logic. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000429",
+    "messageType": "message",
+    "createdDateTime": "2026-11-24T09:17:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: wrote the unit tests for the export step. Today: the demo script. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000430",
+    "messageType": "message",
+    "createdDateTime": "2026-11-25T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: updated the API docs. Today: the demo script. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000431",
+    "messageType": "message",
+    "createdDateTime": "2026-11-25T09:03:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: performance profiling. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000432",
+    "messageType": "message",
+    "createdDateTime": "2026-11-25T09:06:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: finished the login flow tests. Today: performance profiling. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000433",
+    "messageType": "message",
+    "createdDateTime": "2026-11-25T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: performance profiling. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000434",
+    "messageType": "message",
+    "createdDateTime": "2026-11-26T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: performance profiling. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000435",
+    "messageType": "message",
+    "createdDateTime": "2026-11-26T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: refactored the calendar parser. Today: the Teams export flow. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000436",
+    "messageType": "message",
+    "createdDateTime": "2026-11-26T09:18:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the demo script. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000437",
+    "messageType": "message",
+    "createdDateTime": "2026-11-26T09:21:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the Teams export flow. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000438",
+    "messageType": "message",
+    "createdDateTime": "2026-11-27T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the retry logic. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000439",
+    "messageType": "message",
+    "createdDateTime": "2026-11-27T09:02:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: reviewed three pull requests. Today: the retry logic. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000440",
+    "messageType": "message",
+    "createdDateTime": "2026-11-27T09:08:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the chunked summary prompts. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000441",
+    "messageType": "message",
+    "createdDateTime": "2026-11-27T09:13:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the retry logic. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000442",
+    "messageType": "message",
+    "createdDateTime": "2026-11-30T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the retry logic. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000443",
+    "messageType": "message",
+    "createdDateTime": "2026-11-30T09:02:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: reviewed three pull requests. Today: the demo script. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000444",
+    "messageType": "message",
+    "createdDateTime": "2026-11-30T09:07:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the demo script. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000445",
+    "messageType": "message",
+    "createdDateTime": "2026-11-30T09:14:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: refactored the calendar parser. Today: the chunked summary prompts. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000446",
+    "messageType": "message",
+    "createdDateTime": "2026-12-01T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the retry logic. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000447",
+    "messageType": "message",
+    "createdDateTime": "2026-12-01T09:03:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: refactored the calendar parser. Today: the demo script. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000448",
+    "messageType": "message",
+    "createdDateTime": "2026-12-01T09:12:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the demo script. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000449",
+    "messageType": "message",
+    "createdDateTime": "2026-12-01T09:15:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: wrote the unit tests for the export step. Today: the demo script. Blockers: need a review on my PR.</p>"
+    }
+   },
+   {
+    "id": "1700000000450",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the retry logic. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000451",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: set up the staging database. Today: the chunked summary prompts. Blockers: waiting for the sample data.</p>"
+    }
+   },
+   {
+    "id": "1700000000452",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T09:13:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: finished the login flow tests. Today: the Teams export flow. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000453",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T09:17:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: wrote the unit tests for the export step. Today: the chunked summary prompts. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000454",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T09:19:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Decision: we ship behind a flag.</p>"
+    }
+   },
+   {
+    "id": "1700000000455",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the Teams export flow. Blockers: flaky test on CI.</p>"
+    }
+   },
+   {
+    "id": "1700000000456",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T09:09:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: wrote the unit tests for the export step. Today: performance profiling. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000457",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T09:13:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: finished the login flow tests. Today: the demo script. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000458",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T09:15:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: fixed the pagination bug. Today: the chunked summary prompts. Blockers: no blockers.</p>"
+    }
+   },
+   {
+    "id": "1700000000459",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: refactored the calendar parser. Today: performance profiling. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000460",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T09:05:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: updated the API docs. Today: the release checklist. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000461",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T09:08:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: performance profiling. Blockers: waiting on access approval.</p>"
+    }
+   },
+   {
+    "id": "1700000000462",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T09:11:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Update: cleaned up the CI pipeline. Today: the release checklist. Blockers: waiting for the sample data.</p>"
+    }
+   }
+  ]
+ }
+}

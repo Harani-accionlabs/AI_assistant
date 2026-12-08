@@ -1,0 +1,209 @@
+{
+ "exported_at": "2026-12-07T08:00:00Z",
+ "chat": {
+  "id": "19:atlas0000000000000000000000000001@thread.v2",
+  "topic": "Project Atlas - Dev Sync",
+  "chatType": "group",
+  "viewpoint": {
+   "lastMessageReadDateTime": "2026-12-04T17:30:00.000Z",
+   "isHidden": false
+  }
+ },
+ "messages": {
+  "value": [
+   {
+    "id": "1700000000000",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T09:05:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Morning all. Atlas build 41 is green on staging.</p>"
+    }
+   },
+   {
+    "id": "1700000000001",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T09:12:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Great, thanks Priya. I'll run the regression pass today.</p>"
+    }
+   },
+   {
+    "id": "1700000000002",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T10:30:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>I merged the auth refactor. Docs update is still pending.</p>"
+    }
+   },
+   {
+    "id": "1700000009001",
+    "messageType": "systemEventMessage",
+    "createdDateTime": "2026-12-04T08:00:00.000Z",
+    "from": null,
+    "body": {
+     "contentType": "html",
+     "content": "<systemEventMessage/>"
+    }
+   },
+   {
+    "id": "1700000000003",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T14:02:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Reminder: release candidate is planned for 12/15.</p>"
+    }
+   },
+   {
+    "id": "1700000000004",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T14:20:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Noted. I'll finish the test report before then.</p>"
+    }
+   },
+   {
+    "id": "1700000000090",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T17:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>oops wrong chat</p>"
+    },
+    "deletedDateTime": "2026-12-04T17:01:00.000Z"
+   },
+   {
+    "id": "1700000000005",
+    "messageType": "message",
+    "createdDateTime": "2026-12-04T16:45:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Demo environment looks fine from my side.</p>"
+    }
+   },
+   {
+    "id": "1700000000006",
+    "messageType": "message",
+    "createdDateTime": "2026-12-05T09:10:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p><at id=\"0\">Alex</at> can you review the PR #212 before Friday? It touches the leave API.</p>"
+    }
+   },
+   {
+    "id": "1700000000007",
+    "messageType": "message",
+    "createdDateTime": "2026-12-05T09:40:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>URGENT: staging is blocked, the nightly job failed on the database migration.</p>"
+    }
+   },
+   {
+    "id": "1700000000008",
+    "messageType": "message",
+    "createdDateTime": "2026-12-05T11:15:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Who is owning the migration fix? We need a decision by EOD.</p>"
+    }
+   },
+   {
+    "id": "1700000000009",
+    "messageType": "message",
+    "createdDateTime": "2026-12-05T15:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>I'll take the migration fix. Please make sure nobody deploys until it is merged.</p>"
+    }
+   },
+   {
+    "id": "1700000000010",
+    "messageType": "message",
+    "createdDateTime": "2026-12-06T08:50:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Client call moved to Dec 18. Can everyone confirm availability?</p>"
+    }
+   },
+   {
+    "id": "1700000000011",
+    "messageType": "message",
+    "createdDateTime": "2026-12-06T09:30:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Don't forget to update your timesheets today.</p>"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "exported_at": "2026-12-07T08:00:00Z",
+ "chat": {
+  "id": "19:lunch000000000000000000000000003@thread.v2",
+  "topic": "Team Lunch",
+  "chatType": "group",
+  "viewpoint": {
+   "lastMessageReadDateTime": "2026-12-06T18:00:00.000Z"
+  }
+ },
+ "messages": {
+  "value": [
+   {
+    "id": "1700000000300",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T11:30:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Lunch on Thursday? New place near the office.</p>"
+    }
+   },
+   {
+    "id": "1700000000301",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T11:40:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>I'm in!</p>"
+    }
+   },
+   {
+    "id": "1700000000302",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T11:41:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Marcus Lee"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Same.</p>"
+    }
+   },
+   {
+    "id": "1700000000303",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T11:50:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Booked for 1 pm.</p>"
+    }
+   },
+   {
+    "id": "1700000000304",
+    "messageType": "message",
+    "createdDateTime": "2026-12-03T12:02:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>See you there.</p>"
+    }
+   }
+  ]
+ }
+}

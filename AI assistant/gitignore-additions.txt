@@ -1,0 +1,8 @@
+# add to .gitignore
+.venv/
+__pycache__/
+.env
+data/*.db
+outbox/
+state/
+pasted/

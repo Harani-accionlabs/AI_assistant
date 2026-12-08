@@ -1,0 +1,121 @@
+{
+ "exported_at": "2026-12-07T08:00:00Z",
+ "chat": {
+  "id": "19:priya-alex-1on1-0000000000000000@unq.gbl.spaces",
+  "topic": null,
+  "chatType": "oneOnOne",
+  "members": [
+   {
+    "displayName": "Alex Morgan"
+   },
+   {
+    "displayName": "Priya Nair"
+   }
+  ],
+  "viewpoint": {
+   "lastMessageReadDateTime": "2026-12-02T10:20:00.000Z"
+  }
+ },
+ "messages": {
+  "value": [
+   {
+    "id": "1700000000200",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T10:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Hi Alex, quick one about the offsite.</p>"
+    }
+   },
+   {
+    "id": "1700000000201",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T10:05:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Sure, go ahead.</p>"
+    }
+   },
+   {
+    "id": "1700000000202",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T10:07:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Are you attending?</p>"
+    }
+   },
+   {
+    "id": "1700000000203",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T10:15:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Alex Morgan"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Yes, planning to.</p>"
+    }
+   },
+   {
+    "id": "1700000000204",
+    "messageType": "message",
+    "createdDateTime": "2026-12-06T16:10:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Please block your calendar for the offsite on Dec 18-19.</p>"
+    }
+   },
+   {
+    "id": "1700000000205",
+    "messageType": "message",
+    "createdDateTime": "2026-12-06T16:12:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Can you also send me your leave dates by tomorrow?</p>"
+    }
+   },
+   {
+    "id": "1700000000206",
+    "messageType": "message",
+    "createdDateTime": "2026-12-07T07:45:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Priya Nair"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Thanks! Also, the venue is booked.</p>"
+    }
+   }
+  ]
+ }
+}

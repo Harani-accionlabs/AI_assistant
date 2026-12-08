@@ -1,0 +1,54 @@
+{
+ "exported_at": "2026-12-07T08:00:00Z",
+ "chat": {
+  "id": "19:vendor0000000000000000000000000005@thread.v2",
+  "topic": "Vendor Contract Review",
+  "chatType": "group"
+ },
+ "messages": {
+  "value": [
+   {
+    "id": "1700000000900",
+    "messageType": "message",
+    "createdDateTime": "2026-12-01T13:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>The vendor sent the revised quote. Waiting for legal.</p>"
+    }
+   },
+   {
+    "id": "1700000000901",
+    "messageType": "message",
+    "createdDateTime": "2026-12-01T13:20:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Sofia Alvarez"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Legal wants two changes to the liability clause.</p>"
+    }
+   },
+   {
+    "id": "1700000000902",
+    "messageType": "message",
+    "createdDateTime": "2026-12-02T09:00:00.000Z",
+    "from": {
+     "user": {
+      "displayName": "Dev Patel"
+     }
+    },
+    "body": {
+     "contentType": "html",
+     "content": "<p>Will do, I'll send both edits today.</p>"
+    }
+   }
+  ]
+ }
+}

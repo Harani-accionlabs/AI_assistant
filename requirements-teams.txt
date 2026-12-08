@@ -2,4 +2,8 @@ mcp<2
 requests
 gradio
 ollama
-yaml
+mcp>=1.9,<2
+pyyaml>=6.0
+msal>=1.28
+msal-extensions>=1.1
+httpx>=0.27

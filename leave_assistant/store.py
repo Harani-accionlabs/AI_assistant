@@ -1,2 +1,2 @@
 mcp>=1.9,<2
-pyyaml
+pyyaml>=6.0

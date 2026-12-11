@@ -178,6 +178,7 @@ def is_unread(chat, msg):
 class TeamsStore:
     def __init__(self, *directories):
         self.dirs = [pathlib.Path(d) for d in directories if d]
+        self._cache = {}  # path -> ((mtime_ns, size), parsed chat or the error) so unchanged files are read once
 
     def load(self):
         """Returns ({key: chat}, [problems]). The newest export of each chat wins."""
@@ -187,9 +188,22 @@ class TeamsStore:
                 continue
             for f in sorted(d.glob("*.json")):
                 try:
-                    chat = load_export(f)
-                except (TeamsError, OSError) as e:
+                    st = f.stat()
+                except OSError as e:
                     problems.append(f"{f.name}: {e}")
+                    continue
+                sig = (st.st_mtime_ns, st.st_size)
+                hit = self._cache.get(str(f))
+                if hit and hit[0] == sig:
+                    chat = hit[1]
+                else:
+                    try:
+                        chat = load_export(f)
+                    except (TeamsError, OSError) as e:
+                        chat = e
+                    self._cache[str(f)] = (sig, chat)
+                if isinstance(chat, Exception):
+                    problems.append(f"{f.name}: {chat}")
                     continue
                 old = chats.get(chat["key"])
                 if old is None or chat["exported_at"] >= old["exported_at"]:

@@ -14,10 +14,39 @@ import hashlib
 import json
 import pathlib
 
-import requests
+import urllib.error
+import urllib.request
 
 MAX_DAYS = 60
 SHOW_AS = ("oof", "busy", "free", "tentative", "workingElsewhere")  # oof = Out of office
+
+
+def _post(url, payload):
+    """POST JSON with the standard library. Returns (http_status, error_text)."""
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, None
+    except urllib.error.HTTPError as e:
+        return e.code, None
+    except (urllib.error.URLError, OSError) as e:
+        return None, e.__class__.__name__
+
+
+_BUSY = {"oof": "OOF", "busy": "BUSY", "free": "FREE", "tentative": "TENTATIVE", "workingElsewhere": "WORKINGELSEWHERE"}
+
+
+def _ics(payload, d1, d2):
+    """An all-day calendar file. Double-click it and Outlook adds the event: no flow, no account setup."""
+    nxt = d2 + datetime.timedelta(days=1)  # all-day events end on the following day
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//teams-assistant//EN", "BEGIN:VEVENT",
+             f"UID:{payload['request_id']}@teams-assistant", f"DTSTAMP:{stamp}",
+             f"DTSTART;VALUE=DATE:{d1:%Y%m%d}", f"DTEND;VALUE=DATE:{nxt:%Y%m%d}",
+             f"SUMMARY:{payload['label']}", f"TRANSP:{'TRANSPARENT' if payload['show_as'] == 'free' else 'OPAQUE'}",
+             f"X-MICROSOFT-CDO-BUSYSTATUS:{_BUSY[payload['show_as']]}", "END:VEVENT", "END:VCALENDAR"]
+    return "\r\n".join(lines) + "\r\n"
 
 
 def _card(payload):
@@ -55,20 +84,22 @@ def request_block(start, end, label, confirm, flow_url, outbox, show_as="oof", n
     payload = {"action": "block_calendar", **preview, "requested_at": now}
     outbox.mkdir(parents=True, exist_ok=True)
     if flow_url:
-        try:
-            r = requests.post(flow_url, json=_card(payload), timeout=30)
-        except requests.RequestException as e:
-            return {"status": "error", "error": f"Could not reach the flow: {e.__class__.__name__}"}
-        if not r.ok:
-            return {"status": "error", "error": f"The flow endpoint answered HTTP {r.status_code}.", "request": preview}
-        mode, note = "sent_to_flow", f"Flow accepted the request (HTTP {r.status_code}). Confirmation arrives in Teams."
+        status, err = _post(flow_url, _card(payload))
+        if err:
+            return {"status": "error", "error": f"Could not reach the flow: {err}"}
+        if status is None or not 200 <= status < 300:
+            return {"status": "error", "error": f"The flow endpoint answered HTTP {status}.", "request": preview}
+        mode, note = "sent_to_flow", f"Flow accepted the request (HTTP {status}). Confirmation arrives in Teams."
     else:
         (outbox / f"block_{fp}.json").write_text(json.dumps(payload, indent=1))
         if queued:
             mode, note = "queued_for_flow", ("Command file written to the synced folder. OneDrive uploads it and the flow "
                                              "runs within a minute or two; the result is posted to you in Teams.")
         else:
-            mode, note = "dry_run", "No flow connected: request saved to the outbox folder only."
+            with open(outbox / f"block_{fp}.ics", "w", newline="", encoding="utf-8") as fh:
+                fh.write(_ics(payload, d1, d2))
+            mode, note = "dry_run", (f"No flow connected. Saved block_{fp}.ics in the outbox folder: double-click it "
+                                     "to add the event to Outlook.")
     sent[fp] = now
     log.write_text(json.dumps(sent, indent=1))
     return {"status": mode, "request": preview, "note": note}

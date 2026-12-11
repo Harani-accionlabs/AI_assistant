@@ -12,12 +12,19 @@ Settings come from environment variables (see .env.example):
     MY_NAME            your name as shown in Teams (used to detect mentions)
 """
 import os
+import time
 from pathlib import Path
 
 from . import calendar_bridge, insights
 from . import teams_store as ts
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _timed(t0, out):
+    """Adds how long the server itself took, so slow answers can be blamed on the right part."""
+    out["server_ms"] = round((time.perf_counter() - t0) * 1000)
+    return out
 
 
 def register(mcp, prefix=""):
@@ -36,25 +43,37 @@ def register(mcp, prefix=""):
     @mcp.tool(name=f"{prefix}list_teams_chats")
     def list_teams_chats() -> dict:
         """List the available Teams chats with message counts, unread counts and how fresh the data is."""
-        return {"data_source": source, **ts.tool_list_chats(store)}
+        t0 = time.perf_counter()
+        return _timed(t0, {"data_source": source, **ts.tool_list_chats(store)})
 
     @mcp.tool(name=f"{prefix}triage_unread")
     def triage_unread() -> dict:
         """Morning brief: rank chats with unread messages by urgency. The server detects mentions of
         you, questions, action requests, urgent words and dates, and returns the top evidence per chat."""
-        return insights.triage(store, me, source)
+        t0 = time.perf_counter()
+        return _timed(t0, insights.triage(store, me, source))
+
+    @mcp.tool(name=f"{prefix}get_all_unread")
+    def get_all_unread(max_chars: int = 12000, per_chat: int = 40) -> dict:
+        """FASTEST way to summarise everything unread: all unread messages of all chats in ONE call,
+        most urgent chat first, within a size budget. Prefer this over calling get_chat_messages per chat."""
+        t0 = time.perf_counter()
+        return _timed(t0, insights.unread_digest(store, me, source, max(2000, min(int(max_chars), 40000)),
+                                                 max(5, min(int(per_chat), 200))))
 
     @mcp.tool(name=f"{prefix}get_chat_messages")
     def get_chat_messages(chat: str, scope: str = "unread", limit: int = 50, offset: int = 0) -> dict:
         """Return messages of one chat. scope is 'unread', 'read' or 'all'. Pages with limit/offset."""
+        t0 = time.perf_counter()
         out = ts.tool_get_messages(store, chat, scope, limit, offset)
-        return {"data_source": source, "safety_note": insights.SAFETY_NOTE, **out}
+        return _timed(t0, {"data_source": source, "safety_note": insights.SAFETY_NOTE, **out})
 
     @mcp.tool(name=f"{prefix}prepare_chat_summary")
-    def prepare_chat_summary(chat: str, scope: str = "all", chunk: int = 1, chunk_chars: int = 6000) -> dict:
+    def prepare_chat_summary(chat: str, scope: str = "all", chunk: int = 1, chunk_chars: int = 20000) -> dict:
         """Prepare ONE whole-chat summary of any length. Returns chunk N of M plus stats and hints.
-        Summarise each chunk, call again with the next chunk, then merge. scope: unread, read or all."""
-        return insights.prepare_summary(store, chat, me, source, scope, chunk, chunk_chars)
+        Most chats fit in one chunk. Otherwise summarise each chunk, call again with the next, then merge."""
+        t0 = time.perf_counter()
+        return _timed(t0, insights.prepare_summary(store, chat, me, source, scope, chunk, chunk_chars))
 
     @mcp.tool(name=f"{prefix}import_pasted_chat")
     def import_pasted_chat(name: str, text: str) -> dict:

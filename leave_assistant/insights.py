@@ -138,3 +138,32 @@ def prepare_summary(store, chat, me, source, scope="all", chunk=1, chunk_chars=6
                             "Last chunk. Merge all chunk summaries into one summary.")
     out["final_format"] = "Overview (2-3 lines) / Decisions / Open questions / Action items (owner, due) / Dates"
     return out
+
+
+def unread_digest(store, me, source, max_chars=12000, per_chat=40):
+    """All unread messages of all chats in ONE call, most urgent chat first, within a size budget.
+    The agent needs one tool call instead of one per chat, which is the biggest time saver."""
+    chats, problems = store.load()
+    ranked = []
+    for c in chats.values():
+        if not c["read_known"]:
+            continue
+        a = analyse(c, me)
+        if a["messages"]:
+            ranked.append((a["score"], c))
+    ranked.sort(key=lambda r: r[0], reverse=True)
+    out, used, skipped = [], 0, []
+    for score, c in ranked:
+        msgs = [m for m in c["messages"] if is_unread(c, m)]
+        shown = msgs[-per_chat:]
+        text = "\n".join(_line(m) for m in shown)
+        if out and used + len(text) > max_chars:
+            skipped.append(c["name"])
+            continue
+        text = text[:max_chars]
+        used += len(text)
+        out.append({"chat": c["name"], "key": c["key"], "priority": _priority(score), "unread": len(msgs),
+                    "shown": len(shown), "text": text})
+    return {"data_source": source, "safety_note": SAFETY_NOTE, "chats": out,
+            "chats_not_shown_for_size": skipped, "problems": problems,
+            "next_step": "Summarise each chat in 2-3 lines, most urgent first. For a skipped chat call get_chat_messages."}

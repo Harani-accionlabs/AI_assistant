@@ -68,6 +68,45 @@ class Insights(unittest.TestCase):
         self.assertIn("error", insights.prepare_summary(store, "standup", "Alex", "t", "all", n + 1))
 
 
+class Speed(unittest.TestCase):
+    def test_unread_digest_one_call(self):
+        d = insights.unread_digest(store, "Alex Morgan", "t")
+        self.assertEqual([c["chat"] for c in d["chats"]][0], "Project Atlas - Dev Sync")
+        self.assertEqual(sum(c["unread"] for c in d["chats"]), 11)
+        small = insights.unread_digest(store, "Alex Morgan", "t", max_chars=2000)
+        self.assertTrue(small["chats_not_shown_for_size"] or len(small["chats"]) == 3)
+
+    def test_cache_rereads_only_changed_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = ROOT / "sample_exports" / "team-lunch.json"
+            f = pathlib.Path(d, "a.json"); f.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+            s = ts.TeamsStore(d)
+            first = s.load()[0]
+            self.assertIs(next(iter(s.load()[0].values())), next(iter(first.values())))   # served from cache
+            f.write_text('{"messages":[]}')                                                 # changed on disk
+            self.assertEqual(next(iter(s.load()[0].values()))["messages"], [])
+
+
+class Lite(unittest.TestCase):
+    """The no-dependency server speaks MCP with the standard library only."""
+    def test_protocol_round_trip(self):
+        import subprocess
+        server = ROOT / "leave_assistant" / "teams_server_lite.py"
+        msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                 "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}},
+                {"jsonrpc": "2.0", "method": "notifications/initialized"},
+                {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "triage_unread", "arguments": {}}},
+                {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "nope", "arguments": {}}}]
+        p = subprocess.run([sys.executable, str(server)], input="\n".join(map(json.dumps, msgs)) + "\n",
+                           capture_output=True, text=True, timeout=30)
+        out = {r["id"]: r for r in map(json.loads, p.stdout.splitlines())}
+        self.assertEqual(len(out), 4)                                  # the notification got no reply
+        self.assertEqual(len(out[2]["result"]["tools"]), 7)
+        self.assertEqual(json.loads(out[3]["result"]["content"][0]["text"])["chats_with_unread"], 3)
+        self.assertIn("error", out[4])
+
+
 class Calendar(unittest.TestCase):
     def test_preview_then_confirm_then_dedupe(self):
         with tempfile.TemporaryDirectory() as d:
@@ -75,6 +114,9 @@ class Calendar(unittest.TestCase):
             self.assertEqual(r["status"], "needs_confirmation")
             r = cal.request_block("2026-12-18", "2026-12-19", "Offsite", True, "", d)
             self.assertEqual(r["status"], "dry_run"); self.assertEqual(r["request"]["days"], 2)
+            ics = next(pathlib.Path(d).glob("block_*.ics")).read_text()
+            self.assertIn("DTSTART;VALUE=DATE:20261218", ics); self.assertIn("DTEND;VALUE=DATE:20261220", ics)
+            self.assertIn("X-MICROSOFT-CDO-BUSYSTATUS:OOF", ics)
             self.assertEqual(cal.request_block("2026-12-18", "2026-12-19", "offsite", True, "", d)["status"], "already_sent")
 
     def test_out_of_office_is_default_and_reaches_payload(self):
@@ -105,7 +147,7 @@ class Server(unittest.TestCase):
         from leave_assistant.teams_tools import register
         m = FastMCP("t"); register(m)
         self.assertEqual({t.name for t in asyncio.run(m.list_tools())},
-                         {"list_teams_chats", "triage_unread", "get_chat_messages",
+                         {"list_teams_chats", "triage_unread", "get_all_unread", "get_chat_messages",
                           "prepare_chat_summary", "import_pasted_chat", "block_calendar"})
         m2 = FastMCP("t2"); register(m2, prefix="teams_")
         self.assertIn("teams_block_calendar", {t.name for t in asyncio.run(m2.list_tools())})
